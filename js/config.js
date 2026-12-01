@@ -28,6 +28,10 @@ export const SLOTS = [
   { id: 'sospensioni', n: 'Sospensioni', ic: '⌇', cats: ['Sospensioni'] },
   { id: 'motore', n: 'Motore e filtro', ic: '⚙', cats: ['Motore', 'Filtri aria'] },
   { id: 'borse', n: 'Borse e schienali', ic: '▭', cats: ['Borse', 'Selle'], ids: ['borsa_cuoio', 'sissy', 'portapacchi'] },
+  { id: 'cassetta', n: 'Cassetta attrezzi', ic: '⬭', cats: ['Borse'], ids: ['cassetta_attrezzi'] },
+  { id: 'rotolo', n: 'Rotolo attrezzi', ic: '⬬', cats: ['Borse'], ids: ['rotolo_attrezzi'] },
+  { id: 'borsa_serb', n: 'Borsa da serbatoio', ic: '▯', cats: ['Borse'], ids: ['borsa_serbatoio'] },
+  { id: 'borse_lat', n: 'Borse laterali', ic: '◫', cats: ['Borse'], ids: ['borse_rigide', 'borse_pelle'] },
   { id: 'codino', n: 'Codino', ic: '◣', cats: ['Codini'] },
   { id: 'strumenti', n: 'Strumenti', ic: '◷', cats: ['Strumenti'] },
 ];
@@ -730,6 +734,12 @@ export function initConfig(ctx) {
       let p = pos[slot ? slot.id : ''] || [(fx + rx) / 2, ground + .6 * S.y, 0];
       if (slot && slot.id === 'parafanghi') { const front = (it.o || {}).posizione === 'anteriore'; const c = front ? (W ? W.front : B.max) : (W ? W.rear : B.min); p = [c.x, (W ? c.y : ground + .3), 0]; }
       if (slot && slot.id === 'frecce' && it.id === 'portatarga') p = [rx - .15, ground + .35, .14];
+      // accessori dalle foto: cassetta a goccia sotto la sella, rotolo davanti alla forcella, borsa sul fianco del serbatoio
+      { const lato = (it.o || {}).lato === 'destro' ? 1 : -1, oo = it.o || {}, WB = fx - rx; // proporzioni misurate sulla Dyna (interasse e altezza della moto)
+        if (it.id === 'cassetta_attrezzi') p = [rx + .245 * WB, ground + .435 * S.y, lato * .135];
+        if (it.id === 'rotolo_attrezzi') p = oo.montaggio === 'longitudinale' ? [rx + .245 * WB, ground + .435 * S.y, .2] : [rx + .175 * WB, ground + .665 * S.y, 0];
+        if (it.id === 'borse_rigide' || it.id === 'borse_pelle') p = [rx + (oo.modello === 'forcellone' ? .22 : .1) * WB, ground + (oo.modello === 'forcellone' ? .4 : .44) * S.y, 0];
+        if (it.id === 'borsa_serbatoio') p = [rx + .49 * WB, ground + .67 * S.y, lato * (.135 + (oo.spessore || .05) / 2)]; }
       o.position.set(...p); objs.push(o); note = 'posizione di partenza automatica: affinala con le maniglie in Officina';
     }
     // il nuovo pezzo prende il posto di quello montato prima nello stesso slot

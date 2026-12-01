@@ -1,7 +1,7 @@
 /* NJ.D' RIDE – Catalogo accessori: oltre 2.000 articoli con codice, generati dalle tipologie PRO (tutte modificabili)
    e dai ricambi 3D reali con licenza CC BY. © 2026 dott. Jonathan D'Eugenio – Tutti i diritti riservati (L. 633/1941). */
 import { PRO_DEFS } from './pro.js';
-import './pro2.js'; import './pro3.js'; import './pro4.js'; import './pro5.js';
+import './pro2.js'; import './pro3.js'; import './pro4.js'; import './pro5.js'; import './pro6.js';
 import { PARTS } from './parts.js';
 
 export const COLORI = [['#0e0e10', 'Nero lucido'], ['#8c0f14', 'Rosso racing'], ['#1d3b6e', 'Blu oceano'], ['#0f3d26', 'Verde inglese'], ['#e8e6df', 'Bianco perla'],
@@ -23,6 +23,13 @@ const FAM = [
   { id: 'codino', c: 'CDF', ax: { tipo: ['cafe'], colore: ['#0e0e10'], vernice: ['opaco'], sella: ['no'], led: ['no'] } },
   { id: 'codino', c: 'COD', ax: { tipo: ['cafe', 'ducktail', 'tracker', 'brat'], colore: C10, trapuntatura: ['righe', 'rombi', 'liscia'] } },
   { id: 'borsa_cuoio', c: 'BOR', ax: { stile: ['fibbie', 'liscia'], pelle: PELLI, patta: ['lunga', 'corta'], borchie: ['si', 'no'] } },
+  /* accessori ricalcati dalle foto dell'autore (01/12/2026): cassetta attrezzi a goccia, rotoli porta attrezzi, borsa laterale da serbatoio */
+  { id: 'cassetta_attrezzi', c: 'CTA', ax: { modello: ['nervata', 'liscia'], guscio: ['chrome', 'blackchrome', 'gloss', 'brass', 'paint'] } },
+  { id: 'rotolo_attrezzi', c: 'ROT', ax: { modello: ['classico', 'borchiato', 'cocco', 'vintage'] } },
+  { id: 'rotolo_attrezzi', c: 'ROT', ax: { modello: ['classico', 'vintage'], pelle: ['nero', 'marrone', 'cuoio', 'testa', 'bordeaux', 'tan'] } },
+  { id: 'borse_rigide', c: 'BLR', ax: { modello: ['low_rider', 'sport', 'touring'], finitura: ['paint', 'blackchrome', 'chrome'] } },
+  { id: 'borse_pelle', c: 'BLP', ax: { modello: ['bicolore', 'tonda', 'forcellone'], pelle: ['nero', 'marrone', 'cuoio', 'testa'] } },
+  { id: 'borsa_serbatoio', c: 'BST', ax: { pelle: ['rosso', 'nero', 'marrone', 'cuoio', 'bordeaux'], pelle_patta: ['nero', 'come'] } },
   { id: 'sissy', c: 'SIS', ax: { altezza: [14, 18, 22, 26], stile: ['anello', 'squadrato', 'rastremato'], finitura: F4, schienale: ['si', 'no'] } },
   { id: 'portapacchi', c: 'PPA', ax: { tipo: ['codino', 'solo', 'touring'], finitura: F4 } },
   { id: 'carena', c: 'CAR', ax: { tipo: ['cupolino'], forma: ['tonda', 'ovale', 'goccia'], colore: C10, coprifaro: ['chiaro', 'fume'] } },

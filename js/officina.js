@@ -8,7 +8,7 @@ import { techHTML, KB2TORQ } from './techdb.js';
 import { marketFor, MARKET_URL } from './market.js';
 import { PARTS, PART_CATS } from './parts.js';
 import { PRO_DEFS, PRO_IDS, buildPro, metal as pMetal, paint as pPaint, leather as pLeather, FIN_METAL } from './pro.js';
-import './pro2.js'; import './pro3.js'; import './pro4.js'; import './pro5.js';
+import './pro2.js'; import './pro3.js'; import './pro4.js'; import './pro5.js'; import './pro6.js';
 import { CATALOG, CAT_CATS, searchCatalog } from './catalog.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import * as ST from './stock.js';
